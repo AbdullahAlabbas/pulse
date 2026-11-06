@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- Images for the Pulse README, LinkedIn and case study. Open with ?view=<name>; render.sh captures each view.
+     Every screen and menu bar item is a real render of the app (`Pulse --render-… --demo`), using example values. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg: #17110F;
+  --ink: #F7ECDF;
+  --ink-2: #BCA999;
+  --ink-3: #85746A;
+  --terra-light: #F2A894;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; overflow: hidden; }
+.view { display: none; position: relative; overflow: hidden; background: var(--bg); }
+.view.on { display: block; }
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 56px; height: 56px; border-radius: 14px; }
+.brand span { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.brand small { display: block; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+
+h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
+.sub { color: var(--ink-2); line-height: 1.4; text-wrap: pretty; }
+.tag { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink-2);
+  padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+
+/* A macOS popover around a real panel render. */
+.panel { position: absolute; border-radius: 26px; overflow: hidden; background: #2b2b2b;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.09), 0 40px 90px -20px rgba(0,0,0,.75), 0 12px 30px -10px rgba(0,0,0,.5); }
+.panel.light { background: #f5f5f5; box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 40px 90px -20px rgba(0,0,0,.75), 0 12px 30px -10px rgba(0,0,0,.5); }
+.panel img { display: block; width: 100%; }
+
+/* A slice of the macOS menu bar with Pulse's item, sitting on the bar like any other icon. */
+.menubar { position: absolute; display: flex; align-items: center; gap: 22px; padding: 0 22px; border-radius: 16px;
+  background: #2A2220; color: #fff; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 20px 50px -15px rgba(0,0,0,.6); font-size: 19px; font-weight: 500; }
+.menubar .item { display: flex; align-items: center; }
+.menubar .sys { opacity: .9; display: flex; align-items: center; white-space: nowrap; }
+
+.callout { position: absolute; font-size: 15px; color: var(--ink-2); line-height: 1.35; }
+.callout b { display: block; color: var(--ink); font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+.line { position: absolute; border-left: 1.5px dashed rgba(247,236,223,.35); }
+.dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--terra-light); box-shadow: 0 0 0 4px rgba(242,168,148,.2); }
+
+/* Numbered markers on the item, and a three-column key that explains them. */
+.badge { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--terra-light); color: var(--bg);
+  font: 800 18px/34px -apple-system, sans-serif; text-align: center; box-shadow: 0 0 0 5px var(--bg); }
+.key { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.key h3 { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+.key h3 .badge { position: static; box-shadow: none; flex: none; }
+.key p { font-size: 21px; color: var(--ink-2); line-height: 1.4; margin-top: 10px; }
+.days { position: absolute; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.days .minibar { justify-content: center; height: 76px; }
+.days p { margin-top: 12px; font-size: 19px; color: var(--ink-2); }
+.days p b { color: var(--ink); }
+.step { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.step .num { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--terra-light); }
+.step h3 { font-size: 20px; font-weight: 700; }
+.step p { font-size: 14px; color: var(--ink-2); line-height: 1.45; max-width: 25ch; }
+.minibar { display: flex; align-items: center; height: 52px; padding: 0 16px; border-radius: 12px; background: #2A2220;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- README hero and GitHub social preview, 1280 × 640 -->
+<section class="view" id="hero" style="width:1280px;height:640px">
+  <div style="position:absolute;left:72px;top:70px;width:560px;display:flex;flex-direction:column;gap:30px">
+    <div class="brand"><img src="../images/raw/icon.png" alt=""><div><small>Open source · macOS</small><span>Pulse</span></div></div>
+    <h1 style="font-size:62px">Your Mac and Claude, at a glance</h1>
+    <p class="sub" style="font-size:21px;max-width:30ch">A menu bar app with live system stats, your Claude plan limits and the switches you reach for every day.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag">CPU · GPU · Memory</span><span class="tag">Claude limits &amp; cost</span><span class="tag">Keep awake · Volume mixer</span></div>
+  </div>
+  <div class="menubar" style="right:56px;top:46px;height:58px" data-bar="2.4"></div>
+  <div class="panel" style="width:300px;right:330px;top:150px;transform:rotate(-4deg)"><img src="../images/raw/panel-mac-dark.png" alt=""></div>
+  <div class="panel light" style="width:300px;right:60px;top:178px;transform:rotate(3deg)"><img src="../images/raw/panel-claude-light.png" alt=""></div>
+</section>
+
+<!-- README: the menu bar item explained, 1200 × 560 -->
+<section class="view" id="menubar" style="width:1200px;height:560px">
+  <div style="position:absolute;left:64px;top:44px"><h1 style="font-size:40px">Everything in one menu bar item</h1></div>
+  <div class="menubar" data-anatomy style="left:50%;top:290px;height:118px;transform:translate(-50%,-50%);border-radius:24px" data-bar="5"></div>
+</section>
+
+<!-- README: both tabs, 1200 × 790 -->
+<section class="view" id="tabs" style="width:1200px;height:790px">
+  <div style="position:absolute;left:0;right:0;top:56px;text-align:center"><h1 style="font-size:42px">Two tabs, one click away</h1>
+    <p class="sub" style="font-size:19px;margin-top:14px">Your Mac on one side, your Claude plan on the other. Light and dark follow your system.</p></div>
+  <div class="panel" style="width:360px;left:190px;top:210px"><img src="../images/raw/panel-mac-dark.png" alt=""></div>
+  <div class="panel light" style="width:360px;right:190px;top:210px"><img src="../images/raw/panel-claude-light.png" alt=""></div>
+</section>
+
+<!-- LinkedIn post, 1080 × 1350: the item with a numbered key, a week of states, then both tabs -->
+<section class="view" id="linkedin-4x5" style="width:1080px;height:1350px">
+  <div class="brand" style="position:absolute;left:72px;top:64px"><img src="../images/raw/icon.png" alt=""><div><small>Open source · macOS</small><span>Pulse</span></div></div>
+  <div class="menubar" data-bar="6" data-only-item data-keyed style="left:50%;top:180px;height:170px;transform:translateX(-50%);padding:0 34px;border-radius:30px"></div>
+  <div class="key" style="left:72px;right:72px;top:390px"></div>
+  <div class="days" style="left:72px;right:72px;top:575px" data-days="0,2,4,5"></div>
+  <div class="panel" style="width:470px;left:52px;top:790px;transform:rotate(-4deg)"><img src="../images/raw/panel-mac-dark.png" alt=""></div>
+  <div class="panel light" style="width:470px;right:52px;top:812px;transform:rotate(3deg)"><img src="../images/raw/panel-claude-light.png" alt=""></div>
+</section>
+
+<!-- LinkedIn square, 1080 × 1080 -->
+<section class="view" id="linkedin-1x1" style="width:1080px;height:1080px">
+  <div class="brand" style="position:absolute;left:72px;top:56px"><img src="../images/raw/icon.png" alt=""><div><small>Open source · macOS</small><span>Pulse</span></div></div>
+  <div class="menubar" data-bar="5" data-only-item data-keyed style="left:50%;top:160px;height:146px;transform:translateX(-50%);padding:0 30px;border-radius:26px"></div>
+  <div class="key" style="left:72px;right:72px;top:345px"></div>
+  <div class="panel" style="width:440px;left:62px;top:530px;transform:rotate(-4deg)"><img src="../images/raw/panel-mac-dark.png" alt=""></div>
+  <div class="panel light" style="width:440px;right:62px;top:552px;transform:rotate(3deg)"><img src="../images/raw/panel-claude-light.png" alt=""></div>
+</section>
+
+<!-- Case study cover, 1280 × 720 -->
+<section class="view" id="case-cover" style="width:1280px;height:720px">
+  <div style="position:absolute;left:80px;top:96px;width:560px;display:flex;flex-direction:column;gap:32px">
+    <div class="brand"><img src="../images/raw/icon.png" alt=""><div><small>Case study · 2026</small><span>Pulse</span></div></div>
+    <h1 style="font-size:66px">Your Mac and Claude, at a glance</h1>
+    <p class="sub" style="font-size:21px;max-width:31ch">Designing a calm menu bar app that replaces three cluttered utilities with one cactus.</p>
+  </div>
+  <div class="menubar" style="right:70px;top:70px;height:62px" data-bar="2.6"></div>
+  <div class="panel" style="width:320px;right:350px;top:180px;transform:rotate(-4deg)"><img src="../images/raw/panel-mac-dark.png" alt=""></div>
+  <div class="panel light" style="width:320px;right:70px;top:208px;transform:rotate(3deg)"><img src="../images/raw/panel-claude-light.png" alt=""></div>
+</section>
+
+<!-- Case study: a week in the menu bar, 1280 × 720 -->
+<section class="view" id="case-week" style="width:1280px;height:720px">
+  <div style="position:absolute;left:80px;top:80px;right:80px">
+    <h1 style="font-size:50px">A week in the menu bar</h1>
+    <p class="sub" style="font-size:19px;margin-top:16px;max-width:60ch">The square empties over the week. The cactus refills every five hours.</p>
+  </div>
+  <div id="week" style="position:absolute;left:80px;right:80px;top:280px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px"></div>
+</section>
+
+<!-- Case study: how the menu bar item evolved, 1280 × 720 -->
+<section class="view" id="case-evolution" style="width:1280px;height:720px">
+  <div style="position:absolute;left:80px;top:80px;right:80px">
+    <h1 style="font-size:50px">Designing the menu bar item</h1>
+    <p class="sub" style="font-size:19px;margin-top:16px;max-width:60ch">Eight rounds of mockups, each tested at real menu bar size. The goal: show four limits without a single number.</p>
+  </div>
+  <div id="evolution" style="position:absolute;left:80px;right:80px;top:380px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px"></div>
+</section>
+
+<script>
+const view = document.getElementById(new URLSearchParams(location.search).get("view") || "hero");
+view.classList.add("on");
+
+const ICONS = {
+  wifi: '<svg width="22" height="16" viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M8 5.6a6 6 0 0 1 4.2 1.7l-1.1 1.1a4.4 4.4 0 0 0-6.2 0L3.8 7.3A6 6 0 0 1 8 5.6z"/><path d="M8 1.8a9.8 9.8 0 0 1 6.9 2.8l-1.1 1.1a8.2 8.2 0 0 0-11.6 0L1.1 4.6A9.8 9.8 0 0 1 8 1.8z"/></svg>',
+  battery: '<svg width="34" height="16" viewBox="0 0 25 12"><rect x=".75" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="13" height="7.2" rx="1.2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".7" fill="currentColor" fill-opacity=".5"/></svg>',
+};
+
+/* Every menu bar strip uses the real rendered item (8× resolution), shown at `data-bar` × its point size. */
+document.querySelectorAll(".view.on [data-bar]").forEach(bar => {
+  const scale = parseFloat(bar.dataset.bar);
+  bar.innerHTML = `<span class="item"><img src="../images/raw/menubar-dark.png" style="height:${22 * scale}px" alt=""></span>` +
+    ("onlyItem" in bar.dataset ? "" : `<span class="sys">${ICONS.wifi}</span><span class="sys">${ICONS.battery}</span><span class="sys">Fri 6 Nov&nbsp;&nbsp;9:41</span>`);
+  bar.style.fontSize = `${Math.round(8 * scale)}px`;
+  bar.querySelectorAll(".sys svg").forEach(svg => { svg.style.height = `${7 * scale}px`; svg.style.width = "auto"; });
+});
+
+/* Callouts explaining the item, positioned from its real layout (points × scale). */
+view.querySelectorAll("[data-anatomy]").forEach(bar => {
+  const img = bar.querySelector("img");
+  const draw = () => {
+    const r = img.getBoundingClientRect(), s = r.height / 22;
+    const parts = [
+      { x: 10, label: "Week left", text: "The outline drains clockwise<br>from the top as the week goes", up: true },
+      { x: 10, label: "Session left", text: "The cactus empties through<br>each 5-hour session", up: false },
+      { x: 75, label: "CPU · GPU · Memory", text: "Each tube fills with load,<br>in its own color", up: true },
+    ];
+    const notes = view;
+    parts.forEach(p => {
+      const x = r.left + p.x * s;
+      notes.insertAdjacentHTML("beforeend", p.up
+        ? `<div class="dot" style="left:${x - 4}px;top:${r.top + 6 - 4}px"></div><div class="line" style="left:${x}px;top:${r.top - 60}px;height:66px"></div>
+           <div class="callout" style="left:${x + 14}px;top:${r.top - 118}px"><b>${p.label}</b>${p.text}</div>`
+        : `<div class="dot" style="left:${x - 4}px;top:${r.top + r.height * .62 - 4}px"></div><div class="line" style="left:${x}px;top:${r.top + r.height * .62}px;height:${r.bottom - r.top - r.height * .62 + 50}px"></div>
+           <div class="callout" style="left:${x + 14}px;top:${r.bottom + 30}px"><b>${p.label}</b>${p.text}</div>`);
+    });
+  };
+  img.complete ? draw() : img.addEventListener("load", draw);
+});
+
+/* Numbered markers on the item's real layout (points × scale), and the key under it. */
+view.querySelectorAll("[data-keyed]").forEach(bar => {
+  const img = bar.querySelector("img");
+  const draw = () => {
+    const r = img.getBoundingClientRect(), v = view.getBoundingClientRect(), s = r.height / 22;
+    const x = px => r.left - v.left + px * s, y = py => r.top - v.top + py * s;
+    // 1 on the square's top edge, 3 above the tubes, and 2 beside the square with a line to the cactus.
+    view.insertAdjacentHTML("beforeend", `<div class="badge" style="left:${x(10) - 17}px;top:${y(-1) - 17}px">1</div>
+      <div class="badge" style="left:${x(56) - 17}px;top:${y(-1) - 17}px">3</div>
+      <div style="position:absolute;left:${x(-5)}px;top:${y(12)}px;width:${x(10) - x(-5)}px;height:2px;background:var(--terra-light)"></div>
+      <div style="position:absolute;left:${x(10) - 5}px;top:${y(12) - 4}px;width:10px;height:10px;border-radius:50%;background:var(--terra-light)"></div>
+      <div class="badge" style="left:${x(-5) - 34}px;top:${y(12) - 16}px">2</div>`);
+  };
+  img.complete ? draw() : img.addEventListener("load", draw);
+});
+view.querySelectorAll(".key").forEach(key => {
+  key.innerHTML = [["Week left", "The square drains clockwise as the weekly Claude limit is used."],
+                   ["Session left", "The cactus empties through each 5-hour session, then refills."],
+                   ["CPU · GPU · RAM", "Each tube fills with load, in its own color."]]
+    .map(([t, d], i) => `<div><h3><span class="badge">${i + 1}</span>${t}</h3><p>${d}</p></div>`).join("");
+});
+view.querySelectorAll("[data-days]").forEach(row => {
+  const labels = [["Mon", 100], ["Tue", 83], ["Wed", 64], ["Thu", 45], ["Sat", 27], ["Sun", 6]];
+  row.innerHTML = row.dataset.days.split(",").map(Number).map(i => `<div><div class="minibar"><img src="../images/raw/drain-${i}-dark.png" style="height:46px" alt=""></div>
+      <p><b>${labels[i][0]}</b> · ${labels[i][1]}% left</p></div>`).join("");
+});
+
+if (view.id === "case-week") {
+  const moments = [["Mon 09:00", 100, 92], ["Tue 14:00", 83, 35], ["Wed 20:00", 64, 71], ["Thu 11:00", 45, 12], ["Sat 16:00", 27, 58], ["Sun 21:00", 6, 22]];
+  document.getElementById("week").innerHTML = moments.map(([time, week, session], i) => `<div class="step">
+      <div class="minibar" style="height:72px;padding:0 18px"><img src="../images/raw/drain-${i}-dark.png" style="height:52px" alt=""></div>
+      <p style="font-size:15px;color:var(--ink-2)"><b style="color:var(--ink)">${time}</b> · week ${week}% left, session ${session}% left</p></div>`).join("");
+}
+
+/* The design rounds, redrawn from the mockups used during the project. */
+if (view.id === "case-evolution") {
+  const CACTUS = "M5 1.2a1.9 1.9 0 0 1 3.8 0V14H5zM1 6a1.2 1.2 0 0 1 2.4 0v1.6c0 .6.4 1 1 1H5v2.2H3.8A2.8 2.8 0 0 1 1 8zM12.4 4.2a1.2 1.2 0 0 0-2.4 0V6c0 .5-.4.9-.9.9h-.3v2.2h.6a3 3 0 0 0 3-3z";
+  let n = 0;
+  const filled = (pct, color) => { const id = "c" + (n++), y = 14 - 14 * pct / 100;
+    return `<defs><clipPath id="${id}"><rect x="-2" y="${y}" width="20" height="${16 - y}"/></clipPath></defs><path d="${CACTUS}" fill="#fff" fill-opacity=".3"/><path d="${CACTUS}" fill="${color}" clip-path="url(#${id})"/>`; };
+  const col = (l, v) => `<span style="display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:600"><span style="font-size:14px">${l}</span><span style="font-size:20px">${v}</span></span>`;
+  const tube = (l, pct, color) => `<span style="display:flex;align-items:center;gap:4px"><span style="display:flex;flex-direction:column;font-size:11px;font-weight:800;line-height:1">${l.split("").map(c => `<span>${c}</span>`).join("")}</span>
+      <span style="position:relative;width:16px;height:34px;border-radius:8px;border:2.4px solid rgba(255,255,255,.6)"><i style="position:absolute;left:2.6px;right:2.6px;bottom:2.6px;height:calc(${pct}% - 5px);border-radius:4px;background:${color}"></i></span></span>`;
+  const tubes = `${tube("CPU", 30, "#3B8EF0")}${tube("GPU", 18, "#AC8818")}${tube("RAM", 70, "#2FA88A")}`;
+  const ring = pct => { const c = 2 * Math.PI * 8.8; return `<circle cx="10" cy="10" r="8.8" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.6"/><circle cx="10" cy="10" r="8.8" fill="none" stroke="#9B7BEA" stroke-width="1.6" stroke-dasharray="${c * pct / 100} ${c}" transform="rotate(-90 10 10)"/>`; };
+  const steps = [
+    { title: "Labels and numbers", text: "Four percentages with tiny labels. Exact, but the widest and hardest to read.",
+      bar: `<span style="display:flex;gap:16px">${col("CPU", "23%")}${col("GPU", "12%")}${col("RAM", "65%")}${col("CLAUDE", "42%")}</span>` },
+    { title: "A cactus that drains", text: "The mascot fills with the week left. Tubes replace the Mac numbers.",
+      bar: `<svg width="30" height="32" viewBox="-.6 -.6 14.2 15.2">${filled(55, "#D06A55")}</svg><span style="font-size:20px;font-weight:600;margin:0 14px 0 6px">58%</span><span style="display:flex;gap:8px">${tubes}</span>` },
+    { title: "A ring for the session", text: "No more numbers: the session drains around the cactus.",
+      bar: `<svg width="44" height="44" viewBox="0 0 20 20">${ring(58)}<g transform="translate(4.3 3.6) scale(.82)">${filled(55, "#D06A55")}</g></svg><span style="width:14px"></span><span style="display:flex;gap:8px">${tubes}</span>` },
+    { title: "Final", text: "A square shaped like the app icon for the week, the cactus for the session.",
+      bar: `<img src="../images/raw/menubar-dark.png" style="height:46px" alt="">` },
+  ];
+  document.getElementById("evolution").innerHTML = steps.map((s, i) => `<div class="step">
+      <span class="num">ROUND ${[1, 3, 5, 8][i]}</span><div class="minibar" ${i === 3 ? 'style="box-shadow:0 0 0 2px #D06A55"' : ""}>${s.bar}</div>
+      <h3>${s.title}</h3><p>${s.text}</p></div>`).join("");
+}
+</script>
+</body>
+</html>
