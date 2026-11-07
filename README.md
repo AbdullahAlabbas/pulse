@@ -33,6 +33,8 @@ Click the item to open the panel.
 - Battery health, cycle count, temperature, power draw and time left
 - A volume slider for each app that's playing sound
 
+**Settings** also has *Keep brightness steady*, which stops macOS from dimming the screen on battery.
+
 **Claude tab**
 - Session and weekly limits, with a tick showing where an even pace would put you
 - A warning when you're on track to run out before the reset
@@ -69,6 +71,7 @@ Pulse asks for each permission only when you first use the feature that needs it
 | Mouse Scroll, Clean | Accessibility | Needed to change or block input events. |
 | Movie Mode | Automation → System Events | Turns Dock and menu bar hiding on and off. |
 | Keep Awake with the lid closed | Administrator password | Runs `pmset disablesleep`, and turns it back off afterwards. |
+| Keep brightness steady | Administrator password | Runs `pmset -b lessbright 0` (or `1` to undo). |
 
 ## How the Claude numbers work
 

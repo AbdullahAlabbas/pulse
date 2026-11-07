@@ -82,8 +82,8 @@ h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1; text-wrap: balan
 
 <!-- README: the menu bar item explained, 1200 × 560 -->
 <section class="view" id="menubar" style="width:1200px;height:560px">
-  <div style="position:absolute;left:64px;top:44px"><h1 style="font-size:40px">Everything in one menu bar item</h1></div>
-  <div class="menubar" data-anatomy style="left:50%;top:290px;height:118px;transform:translate(-50%,-50%);border-radius:24px" data-bar="5"></div>
+  <div data-title style="position:absolute;left:64px;top:44px"><h1 style="font-size:40px">Everything in one menu bar item</h1></div>
+  <div class="menubar" data-anatomy data-bare-top="200" style="left:50%;top:290px;height:118px;transform:translate(-50%,-50%);border-radius:24px" data-bar="5"></div>
 </section>
 
 <!-- README: both tabs, 1200 × 790 -->
@@ -127,25 +127,30 @@ h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1; text-wrap: balan
 
 <!-- Case study: a week in the menu bar, 1280 × 720 -->
 <section class="view" id="case-week" style="width:1280px;height:720px">
-  <div style="position:absolute;left:80px;top:80px;right:80px">
+  <div data-title style="position:absolute;left:80px;top:80px;right:80px">
     <h1 style="font-size:50px">A week in the menu bar</h1>
     <p class="sub" style="font-size:19px;margin-top:16px;max-width:60ch">The square empties over the week. The cactus refills every five hours.</p>
   </div>
-  <div id="week" style="position:absolute;left:80px;right:80px;top:280px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px"></div>
+  <div id="week" data-bare-top="70" style="position:absolute;left:80px;right:80px;top:280px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px"></div>
 </section>
 
 <!-- Case study: how the menu bar item evolved, 1280 × 720 -->
 <section class="view" id="case-evolution" style="width:1280px;height:720px">
-  <div style="position:absolute;left:80px;top:80px;right:80px">
+  <div data-title style="position:absolute;left:80px;top:80px;right:80px">
     <h1 style="font-size:50px">Designing the menu bar item</h1>
     <p class="sub" style="font-size:19px;margin-top:16px;max-width:60ch">Eight rounds of mockups, each tested at real menu bar size. The goal: show four limits without a single number.</p>
   </div>
-  <div id="evolution" style="position:absolute;left:80px;right:80px;top:380px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px"></div>
+  <div id="evolution" data-bare-top="70" style="position:absolute;left:80px;right:80px;top:380px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px"></div>
 </section>
 
 <script>
 const view = document.getElementById(new URLSearchParams(location.search).get("view") || "hero");
 view.classList.add("on");
+/* `&bare` drops the headline and moves the content up, for pages that already title the image. */
+if (new URLSearchParams(location.search).has("bare")) {
+  view.querySelectorAll("[data-title]").forEach(el => el.remove());
+  view.querySelectorAll("[data-bare-top]").forEach(el => { el.style.top = `${el.dataset.bareTop}px`; });
+}
 
 const ICONS = {
   wifi: '<svg width="22" height="16" viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M8 5.6a6 6 0 0 1 4.2 1.7l-1.1 1.1a4.4 4.4 0 0 0-6.2 0L3.8 7.3A6 6 0 0 1 8 5.6z"/><path d="M8 1.8a9.8 9.8 0 0 1 6.9 2.8l-1.1 1.1a8.2 8.2 0 0 0-11.6 0L1.1 4.6A9.8 9.8 0 0 1 8 1.8z"/></svg>',

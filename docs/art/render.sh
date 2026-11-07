@@ -38,3 +38,14 @@ social linkedin-1x1 1080 1080 2
 social case-cover 1280 720 3
 social case-week 1280 720 3
 social case-evolution 1280 720 3
+
+# Versions without the headline, for pages that already title each image (the portfolio case study).
+bare() { # view width height
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files \
+    --force-device-scale-factor=2 --window-size="$2,$3" --virtual-time-budget=4000 \
+    --screenshot="$OUT/social/$1-bare.png" "file://$PWD/art.html?view=$1&bare" 2>/dev/null
+  echo "$OUT/social/$1-bare.png"
+}
+bare menubar 1200 380
+bare case-week 1280 400
+bare case-evolution 1280 360

@@ -10,21 +10,27 @@ enum MovieMode {
     private static let menuBarDomain = "com.apple.controlcenter" as CFString
     private static let menuBarOptionKey = "AutoHideMenuBarOption" as CFString
     private static let alwaysHide = 0
+    /// A separate global setting that keeps the menu bar visible in full-screen apps, overriding the option above.
+    private static let visibleInFullScreenKey = "AppleMenuBarVisibleInFullscreen" as CFString
 
     static var isOn: Bool { saved != nil }
 
     static func enable() {
         guard !isOn else { return }
         let previousOption = CFPreferencesCopyAppValue(menuBarOptionKey, menuBarDomain) as? Int
+        let previousFullScreen = CFPreferencesCopyAppValue(visibleInFullScreenKey, kCFPreferencesAnyApplication) as? Bool
         var saved: [String: Any] = [
             "dock": scriptedBool("autohide") ?? false,
             "menuBar": scriptedBool("autohide menu bar") ?? false,
         ]
         if let previousOption { saved["menuBarOption"] = previousOption }
+        if let previousFullScreen { saved["visibleInFullScreen"] = previousFullScreen }
 
         setMenuBarOption(alwaysHide)
+        setVisibleInFullScreen(false)
         guard apply(dock: true, menuBar: true) else {
             setMenuBarOption(previousOption)
+            setVisibleInFullScreen(previousFullScreen)
             return
         }
         UserDefaults.standard.set(saved, forKey: savedKey)
@@ -33,6 +39,7 @@ enum MovieMode {
     static func disable() {
         guard let saved else { return }
         setMenuBarOption(saved["menuBarOption"] as? Int)
+        setVisibleInFullScreen(saved["visibleInFullScreen"] as? Bool)
         apply(dock: saved["dock"] as? Bool ?? false, menuBar: saved["menuBar"] as? Bool ?? false)
         UserDefaults.standard.removeObject(forKey: savedKey)
     }
@@ -59,6 +66,12 @@ enum MovieMode {
                 set autohide menu bar to \(menuBar)
             end tell
             """) != nil
+    }
+
+    /// Writes the global full-screen setting, or removes it to go back to the system default (hidden).
+    private static func setVisibleInFullScreen(_ value: Bool?) {
+        CFPreferencesSetAppValue(visibleInFullScreenKey, value.map { $0 as CFBoolean }, kCFPreferencesAnyApplication)
+        CFPreferencesAppSynchronize(kCFPreferencesAnyApplication)
     }
 
     /// Writes the menu bar option, or removes it to go back to the system default.

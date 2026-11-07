@@ -19,6 +19,9 @@ struct SettingsView: View {
     @AppStorage(MenuBarItems.memory) private var showMemory = true
     @AppStorage(MenuBarItems.claude) private var showClaude = true
     @AppStorage(ClaudeStore.enabledKey) private var claudeEnabled = true
+    @State private var dimsOnBattery = SteadyBrightness.dimsOnBattery
+    @State private var autoBrightness = SteadyBrightness.autoBrightness
+    @State private var trueTone = SteadyBrightness.trueTone
 
     var body: some View {
         Form {
@@ -43,6 +46,29 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Keep brightness steady", isOn: Binding(
+                    get: { !dimsOnBattery },
+                    set: { steady in
+                        _ = SteadyBrightness.setDimsOnBattery(!steady)
+                        dimsOnBattery = SteadyBrightness.dimsOnBattery
+                    }))
+                if autoBrightness == true || trueTone == true {
+                    HStack {
+                        Text([autoBrightness == true ? "Auto-brightness" : nil, trueTone == true ? "True Tone" : nil]
+                            .compactMap { $0 }.joined(separator: " and ") + " still change the screen with the room's light.")
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Display Settings…") { NSWorkspace.shared.open(SteadyBrightness.displaySettingsURL) }
+                    }
+                }
+            } header: {
+                Text("Display")
+            } footer: {
+                Text("Stops macOS from dimming the screen on battery. Asks for your administrator password. The screen still dims briefly before it turns off when idle; Keep Awake prevents that.")
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
                 Toggle("Also keep awake with the lid closed", isOn: $state.keepAwakeWithLidClosed)
             } header: {
                 Text("Keep Awake")
@@ -52,6 +78,12 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .onAppear {
+            // Re-read in case they were changed in System Settings since the window last opened.
+            dimsOnBattery = SteadyBrightness.dimsOnBattery
+            autoBrightness = SteadyBrightness.autoBrightness
+            trueTone = SteadyBrightness.trueTone
+        }
         .frame(width: 420)
         .fixedSize()
     }
