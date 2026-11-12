@@ -66,12 +66,14 @@ Pulse asks for each permission only when you first use the feature that needs it
 
 | Feature | Permission | Why |
 |---|---|---|
-| Claude limits | Keychain access to *Claude Code-credentials* | Reads the login Claude Code already saved. Choose **Always Allow**. |
+| Claude limits | Keychain access to *Claude Code-credentials* | Reads the login Claude Code already saved, through `/usr/bin/security`, which usually needs no prompt. If macOS does ask, choose **Always Allow**. |
 | Per-app volume | Screen & System Audio Recording | Each app's audio is captured, adjusted and played back. Nothing is recorded or saved. |
 | Mouse Scroll, Clean | Accessibility | Needed to change or block input events. |
 | Movie Mode | Automation → System Events | Turns Dock and menu bar hiding on and off. |
 | Keep Awake with the lid closed | Administrator password | Runs `pmset disablesleep`, and turns it back off afterwards. |
 | Keep brightness steady | Administrator password | Runs `pmset -b lessbright 0` (or `1` to undo). |
+
+macOS can't remember the administrator password, so these two ask every time. To stop that, turn on **Settings → Administrator password → Don't ask each time**. Pulse asks once and adds `/etc/sudoers.d/pulse`, a sudo rule that lets your account run only those four `pmset` commands without a password. Turning the setting off removes the rule.
 
 ## How the Claude numbers work
 

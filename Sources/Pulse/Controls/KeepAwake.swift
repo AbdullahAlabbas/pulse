@@ -41,6 +41,6 @@ enum LidSleep {
     }
 
     static func setDisabled(_ disabled: Bool) -> Bool {
-        Shell.runAsAdmin("/usr/bin/pmset -a disablesleep \(disabled ? 1 : 0)")
+        PowerCommands.run(disabled ? PowerCommands.disableLidSleep : PowerCommands.enableLidSleep)
     }
 }

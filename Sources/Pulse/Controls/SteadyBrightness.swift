@@ -20,7 +20,7 @@ enum SteadyBrightness {
 
     /// Returns false if the password prompt was cancelled.
     static func setDimsOnBattery(_ on: Bool) -> Bool {
-        Shell.runAsAdmin("/usr/bin/pmset -b lessbright \(on ? 1 : 0)")
+        PowerCommands.run(on ? PowerCommands.dimOnBattery : PowerCommands.steadyOnBattery)
     }
 
     /// "Automatically adjust brightness" in System Settings → Displays, or nil if it can't be read.

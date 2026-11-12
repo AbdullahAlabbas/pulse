@@ -22,6 +22,7 @@ struct SettingsView: View {
     @State private var dimsOnBattery = SteadyBrightness.dimsOnBattery
     @State private var autoBrightness = SteadyBrightness.autoBrightness
     @State private var trueTone = SteadyBrightness.trueTone
+    @State private var skipsPassword = PowerCommands.ruleInstalled
 
     var body: some View {
         Form {
@@ -64,7 +65,7 @@ struct SettingsView: View {
             } header: {
                 Text("Display")
             } footer: {
-                Text("Stops macOS from dimming the screen on battery. Asks for your administrator password. The screen still dims briefly before it turns off when idle; Keep Awake prevents that.")
+                Text("Stops macOS from dimming the screen on battery. Needs your administrator password. The screen still dims briefly before it turns off when idle; Keep Awake prevents that.")
                     .foregroundStyle(.secondary)
             }
 
@@ -73,7 +74,21 @@ struct SettingsView: View {
             } header: {
                 Text("Keep Awake")
             } footer: {
-                Text("Asks for your administrator password each time Keep Awake turns on.")
+                Text("Needs your administrator password each time Keep Awake turns on.")
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle("Don't ask each time", isOn: Binding(
+                    get: { skipsPassword },
+                    set: { on in
+                        _ = on ? PowerCommands.installRule() : PowerCommands.removeRule()
+                        skipsPassword = PowerCommands.ruleInstalled
+                    }))
+            } header: {
+                Text("Administrator password")
+            } footer: {
+                Text("Asks once, then adds a rule to /etc/sudoers.d/pulse that lets you run only Pulse's sleep and dimming commands without your password. Turning this off removes the rule.")
                     .foregroundStyle(.secondary)
             }
         }
@@ -83,6 +98,7 @@ struct SettingsView: View {
             dimsOnBattery = SteadyBrightness.dimsOnBattery
             autoBrightness = SteadyBrightness.autoBrightness
             trueTone = SteadyBrightness.trueTone
+            skipsPassword = PowerCommands.ruleInstalled
         }
         .frame(width: 420)
         .fixedSize()
